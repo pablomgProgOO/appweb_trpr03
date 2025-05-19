@@ -1,0 +1,47 @@
+{
+  "users": [
+    {
+      "email": "test@test.com",
+      "password": "$2a$10$/U4TD6TdllwpkXLdBzoagepGDpOGcRFTS6VHAnYGNeCKsuhpEWmX2",
+      "name": "Emmett Brown",
+      "id": 1
+    },
+    {
+      "id": 2,
+      "email": "lead@jeu.com",
+      "password": "$2b$12$ClZVoDIM7H5Uh6aUS0NfFO13QaDnL4xc9GtNIc/DyftFxEVrXmcm6",
+      "name": "Chef d'équipe"
+    },
+    {
+      "email": "mon@courriel.com",
+      "password": "$2a$10$1XhC4yI33ZpSpqBT39bfr.Hql0DgX/zZ/A5lRfG7wD6z.cS.Tju8G",
+      "name": "Bruce Lee",
+      "id": 3
+    },
+    {
+      "email": "mgpablo.co@gmail.com",
+      "password": "$2a$10$GOJ6jnLbhGAio80hAIh7VOUeGMBG6TO3aKXjdZiaE5p6RFyk.gFMO",
+      "name": "4444",
+      "id": 4
+    },
+    {
+      "email": "eeeee@m.com",
+      "password": "$2a$10$SHdQRPdMfE9TrQQnXB/nOOg92Qs9ZPMasMRm6WaYa0ruy9zi2H84C",
+      "name": "owowowo",
+      "id": 5
+    },
+    {
+      "email": "www@d.com",
+      "password": "$2a$10$nXxfN89g.MRuYZZrF2M81ufzduFDYDOxrNy.4lVpp0mnbcL.r.eP.",
+      "name": "qq",
+      "id": 6
+    }
+  ],
+  "comments": [
+    {
+      "userId": 1,
+      "comment": "J'ai inventé la machine à voyager dans le temps.",
+      "id": 1
+    }
+  ]
+}
