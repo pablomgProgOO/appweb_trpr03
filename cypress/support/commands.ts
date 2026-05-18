@@ -45,7 +45,5 @@ declare global {
 }
 
 
-//Fonctionne pour aider dans les problèmes de connexion au serveur 
-//IA: <claude> — Récommandation pour les test d'acceptation avec besoin de se connecter au backend
 
 export {}
