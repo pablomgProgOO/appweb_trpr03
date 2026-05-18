@@ -7,10 +7,10 @@
       "id": 1
     },
     {
-      "id": 2,
-      "email": "lead@jeu.com",
-      "password": "$2b$12$ClZVoDIM7H5Uh6aUS0NfFO13QaDnL4xc9GtNIc/DyftFxEVrXmcm6",
-      "name": "Chef d'équipe"
+      "email": "lead@test.com",
+      "password": "$2a$10$/U4TD6TdllwpkXLdBzoagepGDpOGcRFTS6VHAnYGNeCKsuhpEWmX2",
+      "name": "lead Brown",
+      "id": 2
     }
   ],
   "comments": [

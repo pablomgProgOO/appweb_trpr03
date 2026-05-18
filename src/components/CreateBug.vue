@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useBugStore } from '../stores/bugStore'
 import type { Bug } from '../scripts/types'
 import { useCategoryStore } from '../stores/categoryStore'
@@ -10,7 +10,7 @@ const categoryStore = useCategoryStore()
 const authStore = useAuthStore()
 const profile = useProfileStore()
 const bugStore = useBugStore()
-const blockedBug = bugStore.isBugCreationBlocked
+const blockedBug = computed(() => bugStore.isBugCreationBlocked)
 const name = computed(() => profile.name)
 const confirmMessage = ref('')
 function onImageError(event: Event) {
@@ -31,20 +31,24 @@ const bug = ref<Omit<Bug, 'id' | 'createdAt' | 'status'>>({
   screenshotUrl: ''
 })
 
-function submitBug() {
-  bugStore.addBug({ ...bug.value })
-  confirmMessage.value = 'Bogue publié'
-  bug.value = {
-    title: '',
-    user_id: '',
-    type: '',
-    platform: '',
-    description: '',
-    priority: 'moyen',
-    isBlocking: false,
-    visibility: 'public',
-    reporter: '',
-    screenshotUrl: ''
+async function submitBug() {
+  try {
+    await bugStore.addBug({ ...bug.value }, authStore.token)
+    confirmMessage.value = 'Bogue publié'
+    bug.value = {
+      title: '',
+      user_id: authStore.getUserId,
+      type: '',
+      platform: '',
+      description: '',
+      priority: 'moyen',
+      isBlocking: false,
+      visibility: 'public',
+      reporter: name.value,
+      screenshotUrl: ''
+    }
+  } catch (err: any) {
+    confirmMessage.value = err.message || 'Erreur lors de la création du bogue.'
   }
 }
 </script>
@@ -82,7 +86,7 @@ function submitBug() {
     <label>Description</label>
     <textarea v-model="bug.description" required></textarea>
 
-    <label>Screenshot URL (optionel)</label>
+    <label>Screenshot URL (optionel à faire)</label>
     <input v-model="bug.screenshotUrl" type="url" />
 
     <div v-if="bug.screenshotUrl" class="screenshot-preview">
@@ -102,7 +106,7 @@ function submitBug() {
     </label>
 
     <button type="submit">Envoyer bogue</button>
-    <p>style="color: green">{{ confirmMessage }}</p>
+    <p v-if="confirmMessage" style="color: green">{{ confirmMessage }}</p>
   </form>
 </template>
 

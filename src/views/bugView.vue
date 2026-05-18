@@ -3,38 +3,37 @@ import { ref, computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { useBugStore } from '../stores/bugStore'
 import { useAuthStore } from '../stores/authStore'
+import type { Bug } from '../scripts/types'
 
 const authStore = useAuthStore()
 const bugStore = useBugStore()
 const route = useRoute()
+
 const isLead = computed(() => authStore.userRole === 'lead')
 const confirmMessage = ref('')
 
 // Récupérer le paramètre :id de l'URL
-const id = Number(route.params.id)
+const id = computed(() => Number(route.params.id))
 
-// Récupérer le bogue via son id
-const bug = bugStore.getBugById(id)
+// computed : si le store change (résolution, fermeture, etc.), la vue se met à jour
+const bug = computed(() => bugStore.getBugById(id.value))
 
-// Valeur modifiable de la priorité (liée au champ select)
-const editablePriority = ref(bug?.priority || 'moyen')
+// Priorité éditable, synchronisée avec le bogue courant
+const editablePriority = ref<Bug['priority']>(bug.value?.priority ?? 'moyen')
 
-// Marquer comme résolu
 function resolve() {
-  bugStore.resolveBug(id)
+  bugStore.resolveBug(id.value)
+  confirmMessage.value = 'Bogue marqué comme résolu.'
 }
 
-// Mettre à jour la priorité localement
 function updatePriority() {
-  if (bug) {
-    bug.priority = editablePriority.value
-    confirmMessage.value = 'Priorité mise à jour.'
-  }
+  bugStore.updateBugPriority(id.value, editablePriority.value)
+  confirmMessage.value = 'Priorité mise à jour.'
 }
 
 function closeBug() {
-  if (bug && bug.status !== 'closed') {
-    bug.status = 'closed'
+  bugStore.closeBug(id.value)
+  if (bug.value?.status === 'closed') {
     confirmMessage.value = 'Le bogue a été fermé.'
   }
 }
@@ -66,9 +65,9 @@ function closeBug() {
       Fermer le bogue
     </button>
 
-    <p>style="color: blue">{{ confirmMessage }}</p>
+    <p v-if="confirmMessage" :style="{ color: 'blue' }">{{ confirmMessage }}</p>
   </div>
-  <div v-else>Bogue</div>
+  <div v-else>Bogue introuvable.</div>
 </template>
 
 <style scoped>

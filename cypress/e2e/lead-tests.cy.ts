@@ -1,9 +1,9 @@
-describe('Tests d’acceptation – Rôle Lead', () => {
+describe('Tests d\'acceptation - Role Lead', () => {
   beforeEach(() => {
     cy.visit('http://localhost:5173/login')
     cy.get('input[type="email"]', { timeout: 8000 }).should('exist')
-    cy.get('input[type="email"]').type('lead@jeu.com')
-    cy.get('input[type="password"]').type('1234')
+    cy.get('input[type="email"]').type('lead@test.com')
+    cy.get('input[type="password"]').type('test')
     cy.get('button').click()
     cy.contains('Accueil')
   })

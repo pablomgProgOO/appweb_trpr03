@@ -2,11 +2,11 @@
 import { computed } from 'vue'
 import { useAuthStore } from '../stores/authStore'
 import { useRouter } from 'vue-router'
-const isLead = computed(() => authStore.userRole === 'lead')
 
 const authStore = useAuthStore()
 const router = useRouter()
 
+const isLead = computed(() => authStore.userRole === 'lead')
 const isLoggedIn = computed(() => authStore.isLoggedIn)
 
 function logout() {

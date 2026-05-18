@@ -10,12 +10,18 @@ const password = ref('')
 const message = ref('')
 const error = ref('')
 async function registerTester() {
-  testerStore.addTester(name.value, email.value, password.value)
-  message.value = 'Testeur ajouté avec succès.'
-  error.value = ''
-  email.value = ''
-  password.value = ''
-  name.value = ''
+  try {
+    await testerStore.addTester(name.value, email.value, password.value)
+    message.value = 'Testeur ajouté avec succès.'
+    error.value = ''
+    email.value = ''
+    password.value = ''
+    name.value = ''
+  } catch (err: any) {
+    message.value = ''
+    error.value =
+      err?.response?.data || err?.message || "Erreur lors de l'ajout du testeur."
+  }
 }
 </script>
 
@@ -35,6 +41,9 @@ async function registerTester() {
 
       <button type="submit">Créer le compte testeur</button>
     </form>
+
+    <p v-if="message" style="color: green">{{ message }}</p>
+    <p v-if="error" style="color: red">Erreur : {{ error }}</p>
 
     <ul v-if="testerStore.testers.length > 0">
       <li v-for="tester in testerStore.testers" :key="tester.id">

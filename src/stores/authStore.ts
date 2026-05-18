@@ -90,7 +90,7 @@ export const useAuthStore = defineStore('authStoreId', () => {
         token.value = newToken
         localStorage.setItem('token', token.value)
 
-        userRole.value = credential.email === 'lead@jeu.com' ? 'lead' : 'qa'
+        userRole.value = credential.email === 'lead@test.com' ? 'lead' : 'qa'
         localStorage.setItem('role', userRole.value)
       }
     } catch (error: any) {

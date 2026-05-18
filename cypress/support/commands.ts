@@ -44,18 +44,8 @@ declare global {
     }
 }
 
-// Cette commande est utilisé dans les tests du fichier cypress/e2e/userStories.cy.js
-//
-// nom de la commande___          ___ paramètres de la commande
-//                      V        V
-Cypress.Commands.add('login', (email, password) => {
-    // On retrouve ici le même code que le test "je peux me connecter - version 1".
-    cy.visit('/login')
-    cy.get('input[name=email-input]').type(email)
-    cy.get('input[name=password-input]').type(password)
-    cy.get('button[type=submit]').click()
 
-    cy.contains(/déconnecter/i)
-})
+//Fonctionne pour aider dans les problèmes de connexion au serveur 
+//IA: <claude> — Récommandation pour les test d'acceptation avec besoin de se connecter au backend
 
 export {}
